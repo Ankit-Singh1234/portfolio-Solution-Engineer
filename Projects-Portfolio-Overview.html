@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Singh - Projects Portfolio</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#3B82F6',
+secondary: '#8B5CF6'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+},
+fontFamily: {
+'poppins': ['Poppins', 'sans-serif']
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+min-height: 100vh;
+}
+.glow-card {
+background: rgba(30, 41, 59, 0.8);
+border: 1px solid rgba(59, 130, 246, 0.3);
+box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+transition: all 0.3s ease;
+}
+.glow-card:hover {
+border-color: rgba(59, 130, 246, 0.6);
+box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+transform: translateY(-2px);
+}
+.neon-text {
+text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+.gradient-text {
+background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.nav-link:hover {
+color: #3B82F6;
+text-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+}
+.filter-chip {
+background: rgba(30, 41, 59, 0.8);
+border: 1px solid rgba(59, 130, 246, 0.3);
+transition: all 0.3s ease;
+}
+.filter-chip:hover, .filter-chip.active {
+background: rgba(59, 130, 246, 0.2);
+border-color: rgba(59, 130, 246, 0.6);
+box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+.project-modal {
+background: rgba(15, 23, 42, 0.95);
+backdrop-filter: blur(10px);
+}
+.tech-tag {
+background: rgba(59, 130, 246, 0.2);
+border: 1px solid rgba(59, 130, 246, 0.3);
+color: #93c5fd;
+}
+.search-input {
+background: rgba(30, 41, 59, 0.8);
+border: 1px solid rgba(59, 130, 246, 0.3);
+transition: all 0.3s ease;
+}
+.search-input:focus {
+border-color: rgba(59, 130, 246, 0.6);
+box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+outline: none;
+}
+</style>
+</head>
+<body class="text-white">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-slate-900/90 backdrop-blur-sm border-b border-blue-500/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="text-2xl font-bold gradient-text">AS</div>
+<div class="hidden md:flex items-center space-x-8">
+<a href="index.html" data-readdy="true" class="nav-link transition-colors">Home</a>
+<a href="#projects" class="nav-link transition-colors text-blue-400">Projects</a>
+<a href="#featured" class="nav-link transition-colors">Featured</a>
+<a href="#github" class="nav-link transition-colors">GitHub</a>
+<a href="#contact" class="nav-link transition-colors">Contact</a>
+</div>
+<button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line ri-lg"></i>
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="pt-24 pb-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12">
+<h1 class="text-5xl lg:text-6xl font-bold mb-6">
+<span class="gradient-text neon-text">Project Portfolio</span>
+</h1>
+<p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+Explore my comprehensive collection of projects spanning machine learning, cybersecurity, full-stack development, and innovative solutions that solve real-world problems.
+</p>
+</div>
+</div>
+</section>
+
+<!-- Filter Section -->
+<section class="pb-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="glow-card p-8 rounded-2xl">
+<div class="flex flex-col lg:flex-row gap-6 items-center">
+<!-- Search Bar -->
+<div class="relative flex-1 w-full lg:w-auto">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<i class="ri-search-line text-slate-400"></i>
+</div>
+<input type="text" id="searchInput" placeholder="Search projects..." class="w-full pl-12 pr-4 py-3 search-input rounded-lg text-white placeholder-slate-400">
+</div>
+<!-- Technology Filters -->
+<div class="flex flex-wrap gap-3">
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap active" data-filter="all">All Projects</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap" data-filter="python">Python</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap" data-filter="react">React</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap" data-filter="nodejs">Node.js</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap" data-filter="ml">Machine Learning</button>
+<button class="filter-chip px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap" data-filter="security">Security</button>
+</div>
+<!-- Sort Options -->
+<div class="relative">
+<select id="sortSelect" class="search-input px-4 py-3 rounded-lg text-white pr-8">
+<option value="latest">Latest First</option>
+<option value="popular">Most Popular</option>
+<option value="name">Name A-Z</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Featured Projects Section -->
+<section id="featured" class="pb-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold gradient-text mb-4">Featured Projects</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div id="featuredProjects" class="grid lg:grid-cols-2 gap-8">
+<!-- Credit Card Fraud Detection -->
+<div class="glow-card p-8 rounded-2xl project-card" data-tags="python,ml,security">
+<div class="mb-6 relative overflow-hidden rounded-xl">
+<img src="https://readdy.ai/api/search-image?query=advanced%20credit%20card%20fraud%20detection%20system%20dashboard%20with%20real-time%20analytics%20charts%20graphs%20financial%20security%20technology%20blue%20purple%20interface%20modern%20design%20machine%20learning%20visualization&width=500&height=300&seq=fraud-detection-featured&orientation=landscape"
+alt="Credit Card Fraud Detection" class="w-full h-64 object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+</div>
+<h3 class="text-2xl font-bold mb-3">Credit Card Fraud Detection System</h3>
+<p class="text-slate-300 mb-4">Advanced machine learning system for real-time fraud detection using ensemble algorithms, achieving 99.2% accuracy with minimal false positives. Implements sophisticated feature engineering and anomaly detection techniques.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Scikit-learn</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Pandas</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">XGBoost</span>
+</div>
+<div class="flex gap-4">
+<button class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap view-details-btn" data-project="fraud-detection">
+View Details
+</button>
+<a href="#" class="border border-blue-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-github-line"></i>
+Source Code
+</a>
+<a href="#" class="border border-purple-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-purple-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-external-link-line"></i>
+Live Demo
+</a>
+</div>
+</div>
+
+<!-- AI Phishing Detector -->
+<div class="glow-card p-8 rounded-2xl project-card" data-tags="python,flask,security,ml">
+<div class="mb-6 relative overflow-hidden rounded-xl">
+<img src="https://readdy.ai/api/search-image?query=ai%20powered%20cybersecurity%20phishing%20detection%20interface%20threat%20analysis%20dashboard%20dark%20theme%20security%20monitoring%20system%20blue%20purple%20accents%20machine%20learning%20neural%20network%20visualization&width=500&height=300&seq=phishing-detector-featured&orientation=landscape"
+alt="AI Phishing Detector" class="w-full h-64 object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+</div>
+<h3 class="text-2xl font-bold mb-3">AI Phishing & Cyber Threat Detector</h3>
+<p class="text-slate-300 mb-4">Intelligent threat detection system powered by Flask and Gemini API for enhanced cybersecurity. Features real-time URL analysis, email content scanning, and behavioral pattern recognition with 96% detection accuracy.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Flask</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Gemini API</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">TensorFlow</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Cybersecurity</span>
+</div>
+<div class="flex gap-4">
+<button class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap view-details-btn" data-project="phishing-detector">
+View Details
+</button>
+<a href="#" class="border border-blue-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-github-line"></i>
+Source Code
+</a>
+<a href="#" class="border border-purple-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-purple-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-external-link-line"></i>
+Live Demo
+</a>
+</div>
+</div>
+
+<!-- Banking Management System -->
+<div class="glow-card p-8 rounded-2xl project-card" data-tags="python,mysql,security">
+<div class="mb-6 relative overflow-hidden rounded-xl">
+<img src="https://readdy.ai/api/search-image?query=comprehensive%20banking%20management%20system%20interface%20financial%20dashboard%20transactions%20accounts%20modern%20banking%20software%20blue%20interface%20clean%20design%20secure%20database%20management&width=500&height=300&seq=banking-system-featured&orientation=landscape"
+alt="Banking Management System" class="w-full h-64 object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+</div>
+<h3 class="text-2xl font-bold mb-3">Comprehensive Banking Management System</h3>
+<p class="text-slate-300 mb-4">Full-featured banking solution with secure transaction processing, account management, loan processing, and comprehensive reporting. Built with robust security measures and ACID compliance for financial data integrity.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">MySQL</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Tkinter</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Security</span>
+</div>
+<div class="flex gap-4">
+<button class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap view-details-btn" data-project="banking-system">
+View Details
+</button>
+<a href="#" class="border border-blue-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-github-line"></i>
+Source Code
+</a>
+</div>
+</div>
+
+<!-- Weather Web App -->
+<div class="glow-card p-8 rounded-2xl project-card" data-tags="javascript,html,css,api">
+<div class="mb-6 relative overflow-hidden rounded-xl">
+<img src="https://readdy.ai/api/search-image?query=modern%20weather%20web%20application%20interface%20forecast%20dashboard%20responsive%20design%20weather%20icons%20clean%20interface%20blue%20theme%20real-time%20data%20visualization%20mobile%20friendly&width=500&height=300&seq=weather-app-featured&orientation=landscape"
+alt="Weather Web App" class="w-full h-64 object-cover object-top">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+</div>
+<h3 class="text-2xl font-bold mb-3">Advanced Weather Web Application</h3>
+<p class="text-slate-300 mb-4">Responsive weather application with real-time data integration, 7-day forecasts, interactive maps, and location-based services. Features beautiful animations and comprehensive weather metrics visualization.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="tech-tag px-3 py-1 rounded-full text-sm">HTML/CSS</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">JavaScript</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Weather API</span>
+<span class="tech-tag px-3 py-1 rounded-full text-sm">Responsive</span>
+</div>
+<div class="flex gap-4">
+<button class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap view-details-btn" data-project="weather-app">
+View Details
+</button>
+<a href="#" class="border border-blue-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-github-line"></i>
+Source Code
+</a>
+<a href="#" class="border border-purple-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-purple-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-external-link-line"></i>
+Live Demo
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- All Projects Grid -->
+<section id="github" class="pb-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold gradient-text mb-4">All Projects</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div id="allProjects" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Project Cards -->
+<div class="glow-card p-6 rounded-xl project-card" data-tags="python,ml,security">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=phishing%20detection%20ai%20system%20cybersecurity%20interface%20threat%20analysis%20blue%20purple%20theme%20modern%20design&width=300&height=180&seq=phishing-card&orientation=landscape"
+alt="Phishing Detector" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Phishing-Detector</h4>
+<p class="text-sm text-slate-400 mb-3">AI-powered phishing detection system with advanced threat analysis capabilities</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">ML</span>
+<span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">Security</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-external-link-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="nodejs,react">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=feedback%20collection%20system%20dashboard%20user%20interface%20modern%20web%20application%20blue%20theme%20clean%20design&width=300&height=180&seq=feedback-card&orientation=landscape"
+alt="Feedback Collection System" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Feedback-Collection-System</h4>
+<p class="text-sm text-slate-400 mb-3">Comprehensive user feedback management platform with analytics and reporting</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Node.js</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">React</span>
+<span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">MongoDB</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-external-link-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="nodejs,socketio">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=real-time%20chat%20application%20interface%20messaging%20system%20modern%20ui%20design%20communication%20platform%20blue%20theme&width=300&height=180&seq=chat-card&orientation=landscape"
+alt="Chat App" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Real-Time Chat Application</h4>
+<p class="text-sm text-slate-400 mb-3">Feature-rich messaging application with real-time communication and group chat</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-xs">Socket.io</span>
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Node.js</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Express</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-external-link-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="cpp,python,algorithms">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=data%20structures%20algorithms%20code%20visualization%20programming%20concepts%20computer%20science%20educational%20content%20dark%20theme&width=300&height=180&seq=dsa-card&orientation=landscape"
+alt="DSA Code" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">DSA-CODE Repository</h4>
+<p class="text-sm text-slate-400 mb-3">Comprehensive collection of data structures and algorithms implementations</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">C++</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Algorithms</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="latex,resume">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=professional%20resume%20template%20latex%20document%20clean%20design%20typography%20academic%20format%20modern%20layout&width=300&height=180&seq=resume-card&orientation=landscape"
+alt="Resume LaTeX" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Professional Resume Template</h4>
+<p class="text-sm text-slate-400 mb-3">Clean and modern LaTeX resume template for professionals</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">LaTeX</span>
+<span class="bg-gray-500/20 text-gray-300 px-2 py-1 rounded text-xs">Template</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-download-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="react,nodejs,fintech">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=digital%20payment%20solution%20interface%20fintech%20application%20modern%20ui%20design%20secure%20transactions%20mobile%20payment%20system&width=300&height=180&seq=payment-card&orientation=landscape"
+alt="OneTapPay" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">OneTapPay</h4>
+<p class="text-sm text-slate-400 mb-3">Innovative digital payment solution with seamless transaction processing</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">React</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Node.js</span>
+<span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-xs">Fintech</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-external-link-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="python,opencv,ml">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=face%20recognition%20attendance%20system%20ai%20computer%20vision%20biometric%20technology%20modern%20interface%20security%20system&width=300&height=180&seq=face-recognition-card&orientation=landscape"
+alt="Face Recognition Attendance" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Face Recognition Attendance</h4>
+<p class="text-sm text-slate-400 mb-3">AI-powered attendance system using advanced computer vision techniques</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">OpenCV</span>
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">ML</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+<a href="#" class="flex-1 text-center bg-purple-500/20 hover:bg-purple-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-external-link-line"></i>
+</a>
+</div>
+</div>
+
+<div class="glow-card p-6 rounded-xl project-card" data-tags="c,database,management">
+<div class="mb-4">
+<img src="https://readdy.ai/api/search-image?query=library%20management%20system%20interface%20book%20catalog%20database%20management%20academic%20software%20clean%20design%20blue%20theme&width=300&height=180&seq=library-card&orientation=landscape"
+alt="Library Management System" class="w-full h-32 object-cover object-top rounded-lg">
+</div>
+<h4 class="font-semibold mb-2">Library Management System</h4>
+<p class="text-sm text-slate-400 mb-3">Complete library management solution with book tracking and user management</p>
+<div class="flex flex-wrap gap-1 mb-4">
+<span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">C</span>
+<span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">Database</span>
+<span class="bg-gray-500/20 text-gray-300 px-2 py-1 rounded text-xs">Management</span>
+</div>
+<div class="flex gap-2">
+<a href="#" class="flex-1 text-center bg-blue-500/20 hover:bg-blue-500/30 px-3 py-2 !rounded-button text-sm transition-all">
+<i class="ri-github-line"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Project Modal -->
+<div id="projectModal" class="fixed inset-0 z-50 hidden">
+<div class="project-modal fixed inset-0 flex items-center justify-center p-4">
+<div class="glow-card max-w-6xl w-full max-h-[90vh] overflow-y-auto rounded-2xl">
+<div class="p-8">
+<div class="flex items-center justify-between mb-6">
+<h2 id="modalTitle" class="text-3xl font-bold gradient-text">Project Details</h2>
+<button id="closeModal" class="w-10 h-10 flex items-center justify-center hover:bg-slate-700 rounded-lg transition-colors">
+<i class="ri-close-line ri-xl"></i>
+</button>
+</div>
+<div id="modalContent">
+<!-- Dynamic content will be inserted here -->
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">Let's Collaborate</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6"></div>
+<p class="text-xl text-slate-300 max-w-2xl mx-auto">
+Interested in working together or have questions about my projects? I'd love to hear from you.
+</p>
+</div>
+<div class="flex justify-center gap-6">
+<a href="mailto:shubhamankit1234567890@gmail.com" class="bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-4 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap inline-flex items-center gap-3">
+<i class="ri-mail-line"></i>
+Send Email
+</a>
+<a href="https://github.com/Ankit-Singh1234" target="_blank" class="border border-blue-500/50 px-8 py-4 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-flex items-center gap-3">
+<i class="ri-github-line"></i>
+View GitHub
+</a>
+<a href="https://www.linkedin.com/in/ankit-singh-583b1b252/" target="_blank" class="border border-purple-500/50 px-8 py-4 !rounded-button font-semibold hover:bg-purple-500/10 transition-all whitespace-nowrap inline-flex items-center gap-3">
+<i class="ri-linkedin-line"></i>
+Connect
+</a>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="py-8 border-t border-blue-500/20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row items-center justify-between">
+<p class="text-slate-400 mb-4 md:mb-0">© 2025 Ankit Singh. All rights reserved.</p>
+<div class="flex items-center gap-4">
+<a href="https://readdy.ai/home/0aff53be-9e54-487f-9300-7c0825195517/3d07b8f8-e1a7-40b3-85b1-eed5967bdafb" data-readdy="true" class="text-slate-400 hover:text-blue-400 transition-colors">
+<i class="ri-home-line"></i>
+Back to Home
+</a>
+<span class="text-slate-600">|</span>
+<span class="text-slate-400">Solution Engineer Portfolio</span>
+</div>
+</div>
+</div>
+</footer>
+
+<script id="project-filtering">
+document.addEventListener('DOMContentLoaded', function() {
+const filterChips = document.querySelectorAll('.filter-chip');
+const searchInput = document.getElementById('searchInput');
+const sortSelect = document.getElementById('sortSelect');
+const projectCards = document.querySelectorAll('.project-card');
+
+let currentFilter = 'all';
+let currentSearch = '';
+let currentSort = 'latest';
+
+function filterProjects() {
+projectCards.forEach(card => {
+const tags = card.dataset.tags || '';
+const title = card.querySelector('h4') ? card.querySelector('h4').textContent.toLowerCase() : '';
+const description = card.querySelector('p') ? card.querySelector('p').textContent.toLowerCase() : '';
+const searchText = (title + ' ' + description + ' ' + tags).toLowerCase();
+
+const matchesFilter = currentFilter === 'all' || tags.includes(currentFilter);
+const matchesSearch = currentSearch === '' || searchText.includes(currentSearch);
+
+if (matchesFilter && matchesSearch) {
+card.style.display = 'block';
+card.style.opacity = '1';
+card.style.transform = 'translateY(0)';
+} else {
+card.style.display = 'none';
+}
+});
+}
+
+filterChips.forEach(chip => {
+chip.addEventListener('click', function() {
+filterChips.forEach(c => c.classList.remove('active'));
+this.classList.add('active');
+currentFilter = this.dataset.filter;
+filterProjects();
+});
+});
+
+searchInput.addEventListener('input', function() {
+currentSearch = this.value.toLowerCase();
+filterProjects();
+});
+
+sortSelect.addEventListener('change', function() {
+currentSort = this.value;
+});
+});
+</script>
+
+<script id="project-modal">
+document.addEventListener('DOMContentLoaded', function() {
+const modal = document.getElementById('projectModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const closeModal = document.getElementById('closeModal');
+const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
+
+const projectData = {
+'fraud-detection': {
+title: 'Credit Card Fraud Detection System',
+description: 'An advanced machine learning system designed to detect fraudulent credit card transactions in real-time with exceptional accuracy and minimal false positives.',
+image: 'https://readdy.ai/api/search-image?query=credit%20card%20fraud%20detection%20system%20detailed%20dashboard%20analytics%20machine%20learning%20visualization%20charts%20graphs%20security%20monitoring%20blue%20purple%20interface&width=800&height=400&seq=fraud-modal&orientation=landscape',
+technologies: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'XGBoost', 'Matplotlib', 'Seaborn'],
+features: [
+'Real-time transaction monitoring and analysis',
+'Ensemble machine learning algorithms for high accuracy',
+'Advanced feature engineering and selection',
+'Anomaly detection using isolation forests',
+'Interactive dashboard for fraud pattern visualization',
+'Automated alert system for suspicious activities',
+'Performance metrics tracking and reporting'
+],
+challenges: 'The main challenges included handling highly imbalanced datasets, reducing false positives while maintaining high detection rates, and ensuring real-time processing capabilities.',
+solution: 'Implemented ensemble methods combining Random Forest, XGBoost, and Neural Networks. Used SMOTE for handling class imbalance and developed custom feature engineering techniques.',
+timeline: '4 months',
+metrics: {
+'Accuracy': '99.2%',
+'Precision': '97.8%',
+'Recall': '94.5%',
+'F1-Score': '96.1%'
+}
+},
+'phishing-detector': {
+title: 'AI Phishing & Cyber Threat Detector',
+description: 'Intelligent cybersecurity system powered by advanced AI to detect phishing attempts, malicious URLs, and cyber threats with high precision.',
+image: 'https://readdy.ai/api/search-image?query=ai%20cybersecurity%20phishing%20detection%20detailed%20interface%20threat%20analysis%20neural%20network%20visualization%20security%20dashboard%20blue%20purple%20theme&width=800&height=400&seq=phishing-modal&orientation=landscape',
+technologies: ['Flask', 'Gemini API', 'TensorFlow', 'NLTK', 'BeautifulSoup', 'Requests', 'SQLite'],
+features: [
+'Real-time URL analysis and threat detection',
+'Email content scanning for phishing patterns',
+'Behavioral pattern recognition using AI',
+'Integration with multiple threat intelligence APIs',
+'Automated reporting and alert system',
+'Machine learning model for continuous improvement',
+'Web interface for easy threat monitoring'
+],
+challenges: 'Dealing with evolving phishing techniques, minimizing false positives, and ensuring fast response times for real-time detection.',
+solution: 'Leveraged Gemini API for advanced natural language processing and implemented ensemble learning techniques for robust threat detection.',
+timeline: '3 months',
+metrics: {
+'Detection Rate': '96.3%',
+'False Positive Rate': '2.1%',
+'Response Time': '<500ms',
+'Threat Coverage': '15+ categories'
+}
+},
+'banking-system': {
+title: 'Comprehensive Banking Management System',
+description: 'Full-featured banking solution with secure transaction processing, account management, loan processing, and comprehensive reporting capabilities.',
+image: 'https://readdy.ai/api/search-image?query=comprehensive%20banking%20management%20system%20detailed%20interface%20financial%20dashboard%20secure%20transactions%20account%20management%20modern%20banking%20software&width=800&height=400&seq=banking-modal&orientation=landscape',
+technologies: ['Python', 'MySQL', 'Tkinter', 'Cryptography', 'SQLAlchemy', 'Pandas', 'ReportLab'],
+features: [
+'Secure user authentication and authorization',
+'Account creation and management',
+'Transaction processing with ACID compliance',
+'Loan application and approval workflow',
+'Interest calculation and account statements',
+'Comprehensive reporting and analytics',
+'Data encryption for sensitive information'
+],
+challenges: 'Ensuring data security, implementing ACID transactions, and creating an intuitive user interface for complex banking operations.',
+solution: 'Implemented robust security measures with encryption, used MySQL with proper transaction handling, and designed a clean GUI with Tkinter.',
+timeline: '5 months',
+metrics: {
+'Security Level': 'Bank-grade encryption',
+'Transaction Speed': '<2 seconds',
+'Data Integrity': '100% ACID compliant',
+'User Satisfaction': '4.8/5'
+}
+},
+'weather-app': {
+title: 'Advanced Weather Web Application',
+description: 'Modern, responsive weather application providing comprehensive weather information with beautiful visualizations and user-friendly interface.',
+image: 'https://readdy.ai/api/search-image?query=advanced%20weather%20web%20application%20detailed%20interface%20forecast%20visualization%20responsive%20design%20modern%20ui%20weather%20charts%20interactive%20maps&width=800&height=400&seq=weather-modal&orientation=landscape',
+technologies: ['HTML5', 'CSS3', 'JavaScript', 'Weather API', 'Chart.js', 'Geolocation API', 'Service Workers'],
+features: [
+'Current weather conditions with detailed metrics',
+'7-day weather forecast with hourly breakdown',
+'Interactive weather maps and radar',
+'Location-based weather detection',
+'Weather alerts and notifications',
+'Historical weather data visualization',
+'Offline functionality with service workers'
+],
+challenges: 'Creating responsive design across all devices, handling API rate limits, and providing accurate location-based weather data.',
+solution: 'Implemented progressive web app features, used efficient API caching strategies, and created adaptive UI components for different screen sizes.',
+timeline: '2 months',
+metrics: {
+'Load Time': '<3 seconds',
+'Mobile Responsiveness': '100%',
+'API Reliability': '99.9%',
+'User Engagement': '85% return rate'
+}
+}
+};
+
+viewDetailsButtons.forEach(button => {
+button.addEventListener('click', function() {
+const projectId = this.dataset.project;
+const project = projectData[projectId];
+
+if (project) {
+modalTitle.textContent = project.title;
+modalContent.innerHTML = `
+<div class="space-y-8">
+<div class="grid lg:grid-cols-2 gap-8">
+<div>
+<img src="${project.image}" alt="${project.title}" class="w-full h-64 object-cover object-top rounded-xl">
+</div>
+<div class="space-y-4">
+<p class="text-slate-300 leading-relaxed">${project.description}</p>
+<div>
+<h4 class="text-lg font-semibold mb-3">Technologies Used</h4>
+<div class="flex flex-wrap gap-2">
+${project.technologies.map(tech => `<span class="tech-tag px-3 py-1 rounded-full text-sm">${tech}</span>`).join('')}
+</div>
+</div>
+</div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-8">
+<div>
+<h4 class="text-xl font-semibold mb-4">Key Features</h4>
+<ul class="space-y-2">
+${project.features.map(feature => `<li class="flex items-start gap-3"><i class="ri-check-line text-green-400 mt-1"></i><span class="text-slate-300">${feature}</span></li>`).join('')}
+</ul>
+</div>
+<div>
+<h4 class="text-xl font-semibold mb-4">Project Metrics</h4>
+<div class="space-y-3">
+${Object.entries(project.metrics).map(([key, value]) => `
+<div class="flex justify-between items-center">
+<span class="text-slate-300">${key}</span>
+<span class="font-semibold text-blue-400">${value}</span>
+</div>
+`).join('')}
+</div>
+</div>
+</div>
+
+<div class="space-y-6">
+<div>
+<h4 class="text-xl font-semibold mb-3">Challenges & Solutions</h4>
+<div class="glow-card p-6 rounded-xl">
+<h5 class="font-semibold text-red-400 mb-2">Challenges</h5>
+<p class="text-slate-300 mb-4">${project.challenges}</p>
+<h5 class="font-semibold text-green-400 mb-2">Solutions</h5>
+<p class="text-slate-300">${project.solution}</p>
+</div>
+</div>
+
+<div class="flex items-center justify-between">
+<div>
+<span class="text-slate-400">Development Timeline:</span>
+<span class="font-semibold text-blue-400 ml-2">${project.timeline}</span>
+</div>
+<div class="flex gap-4">
+<a href="#" class="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-github-line"></i>
+View Source
+</a>
+<a href="#" class="border border-purple-500/50 px-6 py-3 !rounded-button font-semibold hover:bg-purple-500/10 transition-all whitespace-nowrap inline-flex items-center gap-2">
+<i class="ri-external-link-line"></i>
+Live Demo
+</a>
+</div>
+</div>
+</div>
+`;
+modal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+});
+});
+
+closeModal.addEventListener('click', function() {
+modal.classList.add('hidden');
+document.body.style.overflow = 'auto';
+});
+
+modal.addEventListener('click', function(e) {
+if (e.target === modal) {
+modal.classList.add('hidden');
+document.body.style.overflow = 'auto';
+}
+});
+});
+</script>
+
+<script id="scroll-animations">
+document.addEventListener('DOMContentLoaded', function() {
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.style.opacity = '1';
+entry.target.style.transform = 'translateY(0)';
+}
+});
+}, observerOptions);
+
+const cards = document.querySelectorAll('.glow-card');
+cards.forEach((card, index) => {
+card.style.opacity = '0';
+card.style.transform = 'translateY(20px)';
+card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+observer.observe(card);
+});
+});
+</script>
+
+<script id="mobile-menu">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const nav = document.querySelector('nav');
+
+mobileMenuBtn.addEventListener('click', function() {
+nav.classList.toggle('mobile-menu-open');
+});
+});
+</script>
+
+</body>
+</html>

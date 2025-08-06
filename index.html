@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Singh - Solution Engineer</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#3B82F6',
+secondary: '#8B5CF6'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+},
+fontFamily: {
+'poppins': ['Poppins', 'sans-serif']
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+body {
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+min-height: 100vh;
+}
+.glow-card {
+background: rgba(30, 41, 59, 0.8);
+border: 1px solid rgba(59, 130, 246, 0.3);
+box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+transition: all 0.3s ease;
+}
+.glow-card:hover {
+border-color: rgba(59, 130, 246, 0.6);
+box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+transform: translateY(-2px);
+}
+.neon-text {
+text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+.gradient-text {
+background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.hero-bg {
+background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.8) 100%);
+}
+.skill-bar {
+background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+height: 4px;
+border-radius: 2px;
+}
+.nav-link:hover {
+color: #3B82F6;
+text-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+}
+.contact-input {
+background: rgba(30, 41, 59, 0.8);
+border: 1px solid rgba(59, 130, 246, 0.3);
+transition: all 0.3s ease;
+}
+.contact-input:focus {
+border-color: rgba(59, 130, 246, 0.6);
+box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+outline: none;
+}
+</style>
+</head>
+<body class="text-white">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-slate-900/90 backdrop-blur-sm border-b border-blue-500/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="text-2xl font-bold gradient-text">AS</div>
+<div class="hidden md:flex items-center space-x-8">
+<a href="#home" class="nav-link transition-colors">Home</a>
+<a href="#about" class="nav-link transition-colors">About</a>
+<a href="#projects" class="nav-link transition-colors">Projects</a>
+<a href="#services" class="nav-link transition-colors">Services</a>
+<a href="#contact" class="nav-link transition-colors">Contact</a>
+</div>
+<button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line ri-lg"></i>
+</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center relative overflow-hidden">
+<div class="absolute inset-0 hero-bg"></div>
+<div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-8">
+<div class="space-y-4">
+<h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+I'm a<br>
+<span class="gradient-text neon-text">Solution Engineer</span>
+</h1>
+<p class="text-xl text-slate-300 leading-relaxed">
+Designing scalable, secure, and efficient technology solutions that transform complex business requirements into innovative digital experiences.
+</p>
+</div>
+<div class="flex flex-wrap gap-4">
+<a href="Projects-Portfolio-Overview.html" data-readdy="true" class="bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-4 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap inline-block">
+View Projects
+</a>
+<a href="#contact" class="border border-blue-500/50 px-8 py-4 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap inline-block">
+Contact Me
+</a>
+</div>
+</div>
+<div class="flex justify-center lg:justify-end">
+<div class="w-80 h-80 rounded-2xl overflow-hidden glow-card">
+<img src="https://static.readdy.ai/image/a461b053af62f8e6e14c3b08a1c51ef7/7f69654f6e949852cc9f947f27dc1267.jfif"
+alt="Ankit Singh" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section id="about" class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">About Me</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<p class="text-lg text-slate-300 leading-relaxed">
+I'm Ankit Singh, a passionate Solution Engineer with expertise in building scalable systems, full-stack development, cloud technologies, and database management. I specialize in translating complex business requirements into robust, real-world technology solutions.
+</p>
+<p class="text-lg text-slate-300 leading-relaxed">
+With a strong foundation in cybersecurity, machine learning, and modern web technologies, I create innovative solutions that drive business growth and enhance user experiences.
+</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-gradient-to-r from-blue-500 to-purple-600 px-8 py-4 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap">
+Hire Me
+</button>
+<button class="border border-blue-500/50 px-8 py-4 !rounded-button font-semibold hover:bg-blue-500/10 transition-all whitespace-nowrap">
+Resume
+</button>
+</div>
+</div>
+<div class="flex justify-center">
+<div class="w-96 h-96 rounded-2xl overflow-hidden glow-card">
+<img src="https://readdy.ai/api/search-image?query=professional%20software%20developer%20working%20on%20computer%20coding%20programming%20modern%20office%20setup%20multiple%20monitors%20clean%20workspace%20technology%20environment&width=384&height=384&seq=about-workspace&orientation=squarish"
+alt="Workspace" class="w-full h-full object-cover object-top">
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects Section -->
+<section id="projects" class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">Featured Projects</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-8 mb-16">
+<div class="glow-card p-8 rounded-2xl">
+<div class="mb-6">
+<img src="https://readdy.ai/api/search-image?query=credit%20card%20fraud%20detection%20system%20dashboard%20analytics%20charts%20graphs%20financial%20security%20technology%20blue%20interface%20modern%20design&width=400&height=250&seq=fraud-detection&orientation=landscape"
+alt="Credit Card Fraud Detection" class="w-full h-48 object-cover object-top rounded-lg">
+</div>
+<h3 class="text-2xl font-bold mb-3">Credit Card Fraud Detection</h3>
+<p class="text-slate-300 mb-4">Advanced machine learning system for real-time fraud detection using Python and ML algorithms.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm">Python</span>
+<span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm">Machine Learning</span>
+<span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm">Pandas</span>
+</div>
+</div>
+<div class="glow-card p-8 rounded-2xl">
+<div class="mb-6">
+<img src="https://readdy.ai/api/search-image?query=ai%20cybersecurity%20phishing%20detection%20interface%20threat%20analysis%20dashboard%20dark%20theme%20security%20monitoring%20system%20blue%20purple%20accents&width=400&height=250&seq=phishing-detector&orientation=landscape"
+alt="AI Phishing Detector" class="w-full h-48 object-cover object-top rounded-lg">
+</div>
+<h3 class="text-2xl font-bold mb-3">AI Phishing & Cyber Threat Detector</h3>
+<p class="text-slate-300 mb-4">Intelligent threat detection system powered by Flask and Gemini API for enhanced cybersecurity.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm">Flask</span>
+<span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm">Gemini API</span>
+<span class="bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-sm">Cybersecurity</span>
+</div>
+</div>
+<div class="glow-card p-8 rounded-2xl">
+<div class="mb-6">
+<img src="https://readdy.ai/api/search-image?query=banking%20management%20system%20interface%20financial%20dashboard%20transactions%20accounts%20modern%20banking%20software%20blue%20interface%20clean%20design&width=400&height=250&seq=banking-system&orientation=landscape"
+alt="Banking Management System" class="w-full h-48 object-cover object-top rounded-lg">
+</div>
+<h3 class="text-2xl font-bold mb-3">Banking Management System</h3>
+<p class="text-slate-300 mb-4">Comprehensive banking solution with secure transaction processing using Python and MySQL.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm">Python</span>
+<span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm">MySQL</span>
+<span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm">Security</span>
+</div>
+</div>
+<div class="glow-card p-8 rounded-2xl">
+<div class="mb-6">
+<img src="https://readdy.ai/api/search-image?query=weather%20web%20application%20interface%20forecast%20dashboard%20modern%20ui%20design%20responsive%20layout%20weather%20icons%20clean%20interface%20blue%20theme&width=400&height=250&seq=weather-app&orientation=landscape"
+alt="Weather Web App" class="w-full h-48 object-cover object-top rounded-lg">
+</div>
+<h3 class="text-2xl font-bold mb-3">Weather Web App</h3>
+<p class="text-slate-300 mb-4">Responsive weather application with real-time data integration using HTML, CSS, JavaScript, and APIs.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm">HTML/CSS</span>
+<span class="bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-sm">JavaScript</span>
+<span class="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm">API</span>
+</div>
+</div>
+</div>
+<!-- GitHub Projects Grid -->
+<div class="text-center mb-12">
+<h3 class="text-3xl font-bold gradient-text mb-4">GitHub Projects</h3>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">Phishing-Detector</h4>
+<p class="text-sm text-slate-400 mb-3">AI-powered phishing detection system</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">ML</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">Feedback-Collection-System</h4>
+<p class="text-sm text-slate-400 mb-3">User feedback management platform</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Node.js</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">React</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">chatApp</h4>
+<p class="text-sm text-slate-400 mb-3">Real-time messaging application</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-xs">Socket.io</span>
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Node.js</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">DSA-CODE</h4>
+<p class="text-sm text-slate-400 mb-3">Data structures and algorithms solutions</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">C++</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">Resume-Latex</h4>
+<p class="text-sm text-slate-400 mb-3">Professional resume template</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">LaTeX</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">OneTapPay</h4>
+<p class="text-sm text-slate-400 mb-3">Digital payment solution</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">React</span>
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Node.js</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">Face-Recognition-Attendance</h4>
+<p class="text-sm text-slate-400 mb-3">AI-based attendance system</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Python</span>
+<span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">OpenCV</span>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="font-semibold mb-2">Library-Management-System</h4>
+<p class="text-sm text-slate-400 mb-3">Complete library management solution</p>
+<div class="flex flex-wrap gap-1">
+<span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">C</span>
+<span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">Database</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section id="services" class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">Services</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="glow-card p-8 rounded-2xl text-center">
+<div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+<i class="ri-settings-3-line ri-2x text-white"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4">System Design</h3>
+<p class="text-slate-300">Architecting scalable and robust systems that handle high traffic and complex business logic with optimal performance.</p>
+</div>
+<div class="glow-card p-8 rounded-2xl text-center">
+<div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+<i class="ri-cloud-line ri-2x text-white"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4">Cloud & Databases</h3>
+<p class="text-slate-300">Expert in AWS cloud services, MongoDB, and MySQL for building secure, scalable, and efficient data solutions.</p>
+</div>
+<div class="glow-card p-8 rounded-2xl text-center">
+<div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+<i class="ri-code-s-slash-line ri-2x text-white"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4">Full Stack Development</h3>
+<p class="text-slate-300">End-to-end web application development using modern technologies like React, Node.js, and Python frameworks.</p>
+</div>
+<div class="glow-card p-8 rounded-2xl text-center">
+<div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+<i class="ri-shield-check-line ri-2x text-white"></i>
+</div>
+<h3 class="text-2xl font-bold mb-4">Cybersecurity</h3>
+<p class="text-slate-300">Implementing robust security measures, threat detection systems, and secure coding practices to protect digital assets.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience & Skills Section -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-16">
+<!-- Experience -->
+<div>
+<h3 class="text-3xl font-bold gradient-text mb-8">Experience</h3>
+<div class="space-y-8">
+<div class="glow-card p-6 rounded-xl">
+<h4 class="text-xl font-semibold mb-2">MongoDB Node.js Developer Intern</h4>
+<p class="text-blue-400 mb-2">MongoDB University</p>
+<p class="text-slate-300 text-sm mb-3">2024 - Present</p>
+<p class="text-slate-300">Specialized in MongoDB database design, Node.js backend development, and building scalable web applications.</p>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<h4 class="text-xl font-semibold mb-2">Full Stack Developer Intern</h4>
+<p class="text-blue-400 mb-2">MLSA KIET</p>
+<p class="text-slate-300 text-sm mb-3">2023 - 2024</p>
+<p class="text-slate-300">Developed full-stack applications using React, Node.js, and various databases while collaborating with cross-functional teams.</p>
+</div>
+</div>
+</div>
+<!-- Skills -->
+<div>
+<h3 class="text-3xl font-bold gradient-text mb-8">Technical Skills</h3>
+<div class="space-y-6">
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-code-line ri-2x text-blue-400 mb-2"></i>
+<p class="font-semibold">C++</p>
+</div>
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-code-s-slash-line ri-2x text-yellow-400 mb-2"></i>
+<p class="font-semibold">Python</p>
+</div>
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-cup-line ri-2x text-orange-400 mb-2"></i>
+<p class="font-semibold">Java</p>
+</div>
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-html5-line ri-2x text-orange-500 mb-2"></i>
+<p class="font-semibold">HTML/CSS</p>
+</div>
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-javascript-line ri-2x text-yellow-500 mb-2"></i>
+<p class="font-semibold">JavaScript</p>
+</div>
+<div class="glow-card p-4 rounded-lg text-center">
+<i class="ri-reactjs-line ri-2x text-blue-500 mb-2"></i>
+<p class="font-semibold">React</p>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="text-xl font-semibold">Problem Solving</h4>
+<div class="glow-card p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span>LeetCode Problems Solved</span>
+<span class="text-blue-400 font-semibold">450+</span>
+</div>
+<div class="w-full bg-slate-700 rounded-full h-2">
+<div class="skill-bar w-4/5 h-2 rounded-full"></div>
+</div>
+</div>
+<div class="glow-card p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2">
+<span>HackerRank Rating</span>
+<span class="text-purple-400 font-semibold">3 Star</span>
+</div>
+<div class="w-full bg-slate-700 rounded-full h-2">
+<div class="skill-bar w-3/4 h-2 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievements Section -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">Achievements</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+<div class="glow-card p-6 rounded-xl text-center">
+<i class="ri-award-line ri-3x text-blue-400 mb-4"></i>
+<h4 class="font-semibold mb-2">Cisco Python Essentials</h4>
+<p class="text-sm text-slate-400">Certified in Python programming fundamentals</p>
+</div>
+<div class="glow-card p-6 rounded-xl text-center">
+<i class="ri-shield-check-line ri-3x text-purple-400 mb-4"></i>
+<h4 class="font-semibold mb-2">Cybersecurity Certified</h4>
+<p class="text-sm text-slate-400">Advanced cybersecurity practices</p>
+</div>
+<div class="glow-card p-6 rounded-xl text-center">
+<i class="ri-network-line ri-3x text-green-400 mb-4"></i>
+<h4 class="font-semibold mb-2">CCNA Certified</h4>
+<p class="text-sm text-slate-400">Cisco Certified Network Associate</p>
+</div>
+<div class="glow-card p-6 rounded-xl text-center">
+<i class="ri-team-line ri-3x text-orange-400 mb-4"></i>
+<h4 class="font-semibold mb-2">NSCC Club Coordinator</h4>
+<p class="text-sm text-slate-400">Leading technical community initiatives</p>
+</div>
+<div class="glow-card p-6 rounded-xl text-center">
+<i class="ri-brain-line ri-3x text-indigo-400 mb-4"></i>
+<h4 class="font-semibold mb-2">Deep Learning Certified</h4>
+<p class="text-sm text-slate-400">Infosys Deep Learning Specialization</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section id="contact" class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold gradient-text mb-4">Get In Touch</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto"></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-12">
+<!-- Contact Form -->
+<div class="glow-card p-8 rounded-2xl">
+<h3 class="text-2xl font-bold mb-6">Send Message</h3>
+<form id="contactForm" action="https://formspree.io/f/xpzvnkrw" method="POST" class="space-y-6">
+<div>
+<input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 contact-input rounded-lg text-white placeholder-slate-400">
+</div>
+<div>
+<input type="email" name="email" placeholder="Your Email" required class="w-full px-4 py-3 contact-input rounded-lg text-white placeholder-slate-400">
+</div>
+<div>
+<input type="text" name="subject" placeholder="Subject" required class="w-full px-4 py-3 contact-input rounded-lg text-white placeholder-slate-400">
+</div>
+<div>
+<textarea name="message" placeholder="Your Message" rows="5" required maxlength="500" class="w-full px-4 py-3 contact-input rounded-lg text-white placeholder-slate-400 resize-none"></textarea>
+<div class="text-right text-sm text-slate-400 mt-1">
+<span id="charCount">0</span>/500
+</div>
+</div>
+<div id="formStatus" class="hidden text-center p-3 rounded-lg"></div>
+<button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 py-3 !rounded-button font-semibold hover:shadow-lg hover:shadow-blue-500/25 transition-all whitespace-nowrap flex items-center justify-center">
+<span>Send Message</span>
+<div id="submitSpinner" class="hidden ml-2">
+<i class="ri-loader-4-line animate-spin"></i>
+</div>
+</button>
+</form>
+</div>
+<!-- Contact Info -->
+<div class="space-y-8">
+<div class="glow-card p-6 rounded-xl">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+<i class="ri-phone-line ri-lg text-white"></i>
+</div>
+<div>
+<h4 class="font-semibold">Phone</h4>
+<p class="text-slate-300">+91 9068878281</p>
+</div>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+<i class="ri-mail-line ri-lg text-white"></i>
+</div>
+<div>
+<h4 class="font-semibold">Email</h4>
+<p class="text-slate-300">shubhamankit1234567890@gmail.com</p>
+</div>
+</div>
+</div>
+<div class="glow-card p-6 rounded-xl">
+<div class="flex items-center space-x-4">
+<div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+<i class="ri-map-pin-line ri-lg text-white"></i>
+</div>
+<div>
+<h4 class="font-semibold">Location</h4>
+<p class="text-slate-300">Hindan, Ghaziabad</p>
+</div>
+</div>
+</div>
+<div class="flex space-x-4">
+<a href="https://github.com/Ankit-Singh1234" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-blue-500/25 transition-all">
+<i class="ri-github-line ri-lg text-white"></i>
+</a>
+<a href="https://www.linkedin.com/in/ankit-singh-583b1b252/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center hover:scale-110 hover:shadow-lg hover:shadow-blue-500/25 transition-all">
+<i class="ri-linkedin-line ri-lg text-white"></i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="py-8 border-t border-blue-500/20">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<p class="text-slate-400">© 2025 Ankit Singh. All rights reserved.</p>
+</div>
+</footer>
+<script id="mobile-menu">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const nav = document.querySelector('nav');
+mobileMenuBtn.addEventListener('click', function() {
+nav.classList.toggle('mobile-menu-open');
+});
+});
+</script>
+<script id="smooth-scroll">
+document.addEventListener('DOMContentLoaded', function() {
+const links = document.querySelectorAll('a[href^="#"]');
+links.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+});
+</script>
+<script id="scroll-effects">
+document.addEventListener('DOMContentLoaded', function() {
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.style.opacity = '1';
+entry.target.style.transform = 'translateY(0)';
+}
+});
+}, observerOptions);
+const cards = document.querySelectorAll('.glow-card');
+cards.forEach(card => {
+card.style.opacity = '0';
+card.style.transform = 'translateY(20px)';
+card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+observer.observe(card);
+});
+});
+</script>
+<script id="contact-form">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+const submitSpinner = document.getElementById('submitSpinner');
+const formStatus = document.getElementById('formStatus');
+const messageTextarea = form.querySelector('textarea[name="message"]');
+const charCount = document.getElementById('charCount');
+messageTextarea.addEventListener('input', function() {
+const count = this.value.length;
+charCount.textContent = count;
+if (count > 500) {
+this.value = this.value.substring(0, 500);
+}
+});
+form.addEventListener('submit', async function(e) {
+e.preventDefault();
+if (!form.checkValidity()) {
+formStatus.className = 'block bg-red-500/20 text-red-300 p-3 rounded-lg';
+formStatus.textContent = 'Please fill in all required fields.';
+return;
+}
+formStatus.className = 'hidden';
+submitBtn.disabled = true;
+submitSpinner.classList.remove('hidden');
+try {
+const response = await fetch(form.action, {
+method: 'POST',
+body: new FormData(form),
+headers: {
+'Accept': 'application/json'
+}
+});
+if (response.ok) {
+formStatus.className = 'block bg-green-500/20 text-green-300 p-3 rounded-lg';
+formStatus.textContent = 'Message sent successfully!';
+form.reset();
+charCount.textContent = '0';
+} else {
+throw new Error('Failed to send message');
+}
+} catch (error) {
+formStatus.className = 'block bg-red-500/20 text-red-300 p-3 rounded-lg';
+formStatus.textContent = 'Failed to send message. Please try again later.';
+} finally {
+submitBtn.disabled = false;
+submitSpinner.classList.add('hidden');
+}
+});
+});
+</script>
+</body>
+</html>
